@@ -1,5 +1,5 @@
 {
-  "_comment": "Ethereum mainnet (1) currencies to wire into ChainlinkPriceOracle via SetOracleFeeds.s.sol. Parallel arrays; `symbol` keys into script/oracle_feeds.json, `decimals` is the token's own ERC-20 decimals (18 for native ETH = address(0)). Every address below was verified on-chain (symbol + decimals) on 2026-09-08. Two entries may share one `symbol` \u2014 native ETH and WETH both price off ETH/USD. Feeds present in oracle_feeds.json but not wired: SOL and AVAX have no canonical ERC-20 on mainnet. WBTC and cbBTC both ride BTC/USD. WBTC because oracle_feeds.json carries no mainnet WBTC/USD entry; cbBTC because its own feed is on a 24h heartbeat and drifts up to ~1% from BTC before it updates \u2014 measured 147 bps and 21h stale on 2026-09-08, which put every cbBTC pool outside the 40 bps spot tolerance and left operators fail-closed there. A wrapper depeg is no longer visible to the oracle; a reference that keeps up with the market is worth more than that here. POL's feed is still named MATIC / USD on-chain (the token was renamed, the feed was not). Wrapped/bridged representations ride the base asset's feed: a depeg of the wrapper itself is outside what the oracle can see. That is the same trade-off already taken for WBTC on chains with no WBTC/USD feed.",
+  "_comment": "Ethereum mainnet (1) currencies to wire into ChainlinkPriceOracle via SetOracleFeeds.s.sol. Parallel arrays; `symbol` keys into script/oracle_feeds.json, `decimals` is the token's own ERC-20 decimals (18 for native ETH = address(0)). Every address below was verified on-chain (symbol + decimals) on 2026-09-08. Two entries may share one `symbol` \u2014 native ETH and WETH both price off ETH/USD. Feeds present in oracle_feeds.json but not wired: SOL and AVAX have no canonical ERC-20 on mainnet. WBTC and cbBTC both ride BTC/USD. WBTC because oracle_feeds.json carries no mainnet WBTC/USD entry; cbBTC because its own feed is on a 24h heartbeat and drifts up to ~1% from BTC before it updates \u2014 measured 147 bps and 21h stale on 2026-09-08, which put every cbBTC pool outside the 40 bps spot tolerance and left operators fail-closed there. A wrapper depeg is no longer visible to the oracle; a reference that keeps up with the market is worth more than that here. POL's feed is still named MATIC / USD on-chain (the token was renamed, the feed was not). Wrapped/bridged representations ride the base asset's feed: a depeg of the wrapper itself is outside what the oracle can see. That is the same trade-off already taken for WBTC on chains with no WBTC/USD feed. task_065 (2026-10-27, symbol + decimals read on-chain): USDS, PYUSD and USDe on their own feeds; XAUt rides XAU / USD (spot gold, 0.3 % deviation) \u2014 the same trade as WBTC on BTC / USD, so a premium or discount of the token to gold reads as pool skew (measured \u221249 bps on WBTC/XAUt that day). SKY and 1INCH are in oracle_feeds.json but deliberately not wired: their feeds move on 2 % / 1 % deviation and the only pools holding them are 1 % fee tiers, so the reference would be weaker than the gate it feeds (see task_065).",
   "token": [
     "0x0000000000000000000000000000000000000000",
     "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
@@ -16,7 +16,11 @@
     "0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2",
     "0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
     "0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1",
-    "0xB8c77482e45F1F44dE1745F52C74426C631bDD52"
+    "0xB8c77482e45F1F44dE1745F52C74426C631bDD52",
+    "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+    "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+    "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+    "0x68749665FF8D2d112Fa859AA293F07A622782F38"
   ],
   "symbol": [
     "ETH",
@@ -34,7 +38,11 @@
     "MKR",
     "POL",
     "ARB",
-    "BNB"
+    "BNB",
+    "USDS",
+    "PYUSD",
+    "USDe",
+    "XAU"
   ],
   "decimals": [
     18,
@@ -52,6 +60,10 @@
     18,
     18,
     18,
-    18
+    18,
+    18,
+    6,
+    18,
+    6
   ]
 }

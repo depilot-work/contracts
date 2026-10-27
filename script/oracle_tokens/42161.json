@@ -1,5 +1,5 @@
 {
-  "_comment": "Arbitrum One (42161) currencies to wire into ChainlinkPriceOracle via SetOracleFeeds.s.sol. Parallel arrays; `symbol` keys into script/oracle_feeds.json, `decimals` is the token's own ERC-20 decimals (18 for native ETH = address(0)). Every address below was verified on-chain (symbol + decimals) on 2026-09-08. Two entries may share one `symbol` \u2014 native ETH and WETH both price off ETH/USD. WBTC rides BTC/USD (heartbeat 2655) rather than the wrapper-aware WBTC/USD (86400). The slow feed drifts from the market between updates, and the spot gate reads that drift as the pool being wrong: the same setup on mainnet cbBTC measured 147 bps of gap on 2026-09-08 and refused every operator add. Switch the symbol back to \"WBTC\" only if wrapper-depeg detection is worth intermittent operator downtime. USDC.e is bridged USDC and USD\u20ae0 is the OFT USDT; both ride the base asset's feed. Feeds present but not wired: WBTC, and SOL/BNB/XRP/ADA/AVAX/DOGE/LTC/DOT/POL/OP, which have no canonical ERC-20 here. Wrapped/bridged representations ride the base asset's feed: a depeg of the wrapper itself is outside what the oracle can see. That is the same trade-off already taken for WBTC on chains with no WBTC/USD feed.",
+  "_comment": "Arbitrum One (42161) currencies to wire into ChainlinkPriceOracle via SetOracleFeeds.s.sol. Parallel arrays; `symbol` keys into script/oracle_feeds.json, `decimals` is the token's own ERC-20 decimals (18 for native ETH = address(0)). Every address below was verified on-chain (symbol + decimals) on 2026-09-08. Two entries may share one `symbol` \u2014 native ETH and WETH both price off ETH/USD. WBTC rides BTC/USD (heartbeat 2655) rather than the wrapper-aware WBTC/USD (86400). The slow feed drifts from the market between updates, and the spot gate reads that drift as the pool being wrong: the same setup on mainnet cbBTC measured 147 bps of gap on 2026-09-08 and refused every operator add. Switch the symbol back to \"WBTC\" only if wrapper-depeg detection is worth intermittent operator downtime. USDC.e is bridged USDC and USD\u20ae0 is the OFT USDT; both ride the base asset's feed. Feeds present but not wired: WBTC, and SOL/BNB/XRP/ADA/AVAX/DOGE/LTC/DOT/POL/OP, which have no canonical ERC-20 here. Wrapped/bridged representations ride the base asset's feed: a depeg of the wrapper itself is outside what the oracle can see. That is the same trade-off already taken for WBTC on chains with no WBTC/USD feed. task_065 (2026-10-27, symbol + decimals read on-chain): PENDLE on PENDLE / USD (0.5 % deviation, so expect the 45 bps spot gate to close on feed lag now and then).",
   "token": [
     "0x0000000000000000000000000000000000000000",
     "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
@@ -14,7 +14,8 @@
     "0xba5DdD1f9d7F570dc94a51479a000E3BCE967196",
     "0x11cDb42B0EB46D95f990BeDD4695A6e3fA034978",
     "0x13Ad51ed4F1B7e9Dc168d8a00cB3f4dDD85EfA60",
-    "0x2e9a6Df78E42a30712c10a9Dc4b1C8656f8F2879"
+    "0x2e9a6Df78E42a30712c10a9Dc4b1C8656f8F2879",
+    "0x0c880f6761F1af8d9Aa9C466984b80DAb9a8c9e8"
   ],
   "symbol": [
     "ETH",
@@ -30,7 +31,8 @@
     "AAVE",
     "CRV",
     "LDO",
-    "MKR"
+    "MKR",
+    "PENDLE"
   ],
   "decimals": [
     18,
@@ -40,6 +42,7 @@
     6,
     18,
     8,
+    18,
     18,
     18,
     18,
