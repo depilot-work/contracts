@@ -1,4 +1,4 @@
-[![CI](https://github.com/dao-envelop/uni-smart-wallet/actions/workflows/test.yml/badge.svg)](https://github.com/dao-envelop/uni-smart-wallet/actions/workflows/test.yml)
+[![CI](https://github.com/depilot-work/contracts/actions/workflows/test.yml/badge.svg)](https://github.com/depilot-work/contracts/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Solidity 0.8.26](https://img.shields.io/badge/Solidity-0.8.26-363636?logo=solidity)](https://soliditylang.org)
 [![Built with Foundry](https://img.shields.io/badge/Built%20with-Foundry-FFDB1C)](https://getfoundry.sh)
@@ -98,7 +98,7 @@ created with a zero oracle starts with none, and its operator can do nothing unt
 Dependencies are git submodules. Nothing builds until they are initialized.
 
 ```bash
-git clone --recurse-submodules git@github.com:dao-envelop/uni-smart-wallet.git
+git clone --recurse-submodules git@github.com:depilot-work/contracts.git
 cd uni-smart-wallet
 # or, in an existing clone:
 git submodule update --init --recursive
